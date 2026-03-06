@@ -1,3 +1,15 @@
+<div align="center">
+  
+### 🌍 Choose language
+
+[![EN](https://img.shields.io/badge/EN-English-30363d?style=for-the-badge&logo=github)](README.md)
+[![RU](https://img.shields.io/badge/RU-Русский-30363d?style=for-the-badge&logo=github)](README.ru.md)
+[![ZH](https://img.shields.io/badge/ZH-中文-30363d?style=for-the-badge&logo=github)](README.zh.md)
+
+</div>
+
+---
+
 # Inline Embed Editor
 
 Edit any Markdown note from inside another note — without switching tabs.
