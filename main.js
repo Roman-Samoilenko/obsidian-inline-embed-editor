@@ -6,7 +6,7 @@
  *   path/to/note.md
  *   ```
  *
- * @version 1.0.0
+ * @version 1.0.1
  * @license MIT
  * @author Roman-Samoilenko (https://github.com/Roman-Samoilenko)
  */
@@ -27,21 +27,21 @@ const {
 // Constants
 // ─────────────────────────────────────────────────────────────────────────────
 
-const PLUGIN_ID        = 'inline-embed-editor';
-const CODEBLOCK_LANG   = 'editembed';
-const DATA_PATH_ATTR   = 'ieePath';       // used via el.dataset[DATA_PATH_ATTR]
-const SAVE_CLEAR_MS    = 2500;            // how long "✓ saved" stays visible
-const BLUR_GRACE_MS    = 150;             // debounce for textarea blur → exit edit
-const MAX_DEPTH_CAP    = 5;              // hard upper limit for nesting slider
+const PLUGIN_ID = 'inline-embed-editor';
+const CODEBLOCK_LANG = 'editembed';
+const DATA_PATH_ATTR = 'ieePath';       // used via el.dataset[DATA_PATH_ATTR]
+const SAVE_CLEAR_MS = 2500;            // how long "✓ saved" stays visible
+const BLUR_GRACE_MS = 150;             // debounce for textarea blur → exit edit
+const MAX_DEPTH_CAP = 5;              // hard upper limit for nesting slider
 
 const DEFAULT_SETTINGS = Object.freeze({
-  debounceDelay:  1500,
-  maxHeight:      400,
-  autoCreate:     true,
+  debounceDelay: 1500,
+  maxHeight: 400,
+  autoCreate: true,
   newFilesFolder: '',
-  showBorder:     true,
-  showFilename:   true,
-  maxEmbedDepth:  2,
+  showBorder: true,
+  showFilename: true,
+  maxEmbedDepth: 2,
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -82,7 +82,7 @@ function debounce(fn, delay) {
 /** @param {'saving'|'saved'|'error'|'creating'|''} state */
 function setIndicator(el, state) {
   const labels = { saving: '⏳', saved: '✓ saved', error: '✗ error', creating: '✨ creating' };
-  el.className   = state ? `iee-indicator iee-indicator--${state}` : 'iee-indicator';
+  el.className = state ? `iee-indicator iee-indicator--${state}` : 'iee-indicator';
   el.textContent = labels[state] ?? '';
 }
 
@@ -100,7 +100,7 @@ function clamp(val, min, max) {
  */
 function buildPath(folder, name) {
   const filename = name.trim().endsWith('.md') ? name.trim() : `${name.trim()}.md`;
-  const dir      = (folder ?? '').replace(/^\/|\/$/g, '');
+  const dir = (folder ?? '').replace(/^\/|\/$/g, '');
   return dir ? `${dir}/${filename}` : filename;
 }
 
@@ -135,25 +135,25 @@ class EmbedBlock extends MarkdownRenderChild {
    */
   constructor(plugin, rawPath, container, sourcePath) {
     super(container);
-    this.plugin     = plugin;
+    this.plugin = plugin;
     // rawSource = what is literally written in the code block (used for patching the parent note)
     // rawPath   = resolved name passed to metadataCache (brackets stripped)
-    this.rawSource  = rawPath;
-    this.rawPath    = rawPath.replace(/^\[\[|\]\]$/g, '').trim();
+    this.rawSource = rawPath;
+    this.rawPath = rawPath.replace(/^\[\[|\]\]$/g, '').trim();
     this.sourcePath = sourcePath;
 
     /** @type {TFile|null} */
-    this.file    = null;
+    this.file = null;
     this.content = '';
     this.editing = false;
 
     // DOM refs (set in _buildUI)
-    this.wrapper    = null;
+    this.wrapper = null;
     this._nameInput = null;
     this._indicator = null;
-    this._body      = null;
-    this._preview   = null;
-    this._textarea  = null;
+    this._body = null;
+    this._preview = null;
+    this._textarea = null;
 
     this._debouncedSave = debounce(() => this._persist(), this.plugin.settings.debounceDelay);
   }
@@ -237,12 +237,12 @@ class EmbedBlock extends MarkdownRenderChild {
     header.createEl('span', { cls: 'iee-icon', text: '✏', attr: { 'aria-hidden': 'true' } });
 
     this._nameInput = header.createEl('input', {
-      cls:  'iee-name-input',
+      cls: 'iee-name-input',
       type: 'text',
       attr: {
-        value:        this.file.path,
-        title:        'File path — edit and press Enter to rename',
-        spellcheck:   'false',
+        value: this.file.path,
+        title: 'File path — edit and press Enter to rename',
+        spellcheck: 'false',
         autocomplete: 'off',
       },
     });
@@ -251,7 +251,7 @@ class EmbedBlock extends MarkdownRenderChild {
     this._indicator = header.createEl('span', { cls: 'iee-indicator' });
 
     const toggleBtn = this._makeBtn(header, '✎', 'Toggle edit / preview', () => this._toggleMode());
-    const openBtn   = this._makeBtn(header, '⬀', 'Open source file in new tab', () => this._openSource());
+    const openBtn = this._makeBtn(header, '⬀', 'Open source file in new tab', () => this._openSource());
 
     // Body
     this._body = this.wrapper.createEl('div', { cls: 'iee-body' });
@@ -261,7 +261,7 @@ class EmbedBlock extends MarkdownRenderChild {
     this._renderPreview();
 
     this._textarea = this._body.createEl('textarea', { cls: 'iee-textarea' });
-    this._textarea.value         = this.content;
+    this._textarea.value = this.content;
     this._textarea.style.display = 'none';
 
     this._preview.addEventListener('click', e => {
@@ -327,9 +327,9 @@ class EmbedBlock extends MarkdownRenderChild {
   _enterEdit() {
     if (this.editing) return;
     this.editing = true;
-    this._preview.style.display  = 'none';
+    this._preview.style.display = 'none';
     this._textarea.style.display = 'block';
-    this._textarea.value         = this.content;
+    this._textarea.value = this.content;
     this._syncHeight();
     this._textarea.focus();
     this.wrapper.addClass('iee-editing');
@@ -339,7 +339,7 @@ class EmbedBlock extends MarkdownRenderChild {
     if (!this.editing) return;
     this.editing = false;
     this._textarea.style.display = 'none';
-    this._preview.style.display  = '';
+    this._preview.style.display = '';
     this._renderPreview();
     this.wrapper.removeClass('iee-editing');
   }
@@ -398,7 +398,7 @@ class EmbedBlock extends MarkdownRenderChild {
       const oldRegistryPath = this.file.path;
       // rawSource is what literally sits inside the ```editembed block right now
       // (may be "[[My Note]]", "[[folder/note.md]]", or a plain path)
-      const oldRawSource    = this.rawSource;
+      const oldRawSource = this.rawSource;
 
       try {
         // Unregister before Obsidian mutates TFile.path
@@ -409,8 +409,8 @@ class EmbedBlock extends MarkdownRenderChild {
         const newPath = this.file.path;
 
         // Update all live state
-        lastConfirmed                   = newPath;
-        this._nameInput.value           = newPath;
+        lastConfirmed = newPath;
+        this._nameInput.value = newPath;
         this.wrapper.dataset[DATA_PATH_ATTR] = newPath;
         registryAdd(newPath, this);
 
@@ -422,7 +422,7 @@ class EmbedBlock extends MarkdownRenderChild {
 
         // Keep rawSource and rawPath in sync with what is now in the parent note
         this.rawSource = newPath;
-        this.rawPath   = newPath;
+        this.rawPath = newPath;
 
         setIndicator(this._indicator, 'saved');
         setTimeout(() => setIndicator(this._indicator, ''), SAVE_CLEAR_MS);
@@ -436,7 +436,7 @@ class EmbedBlock extends MarkdownRenderChild {
     };
 
     this._nameInput.addEventListener('keydown', e => {
-      if (e.key === 'Enter')  { e.preventDefault(); this._nameInput.blur(); }
+      if (e.key === 'Enter') { e.preventDefault(); this._nameInput.blur(); }
       if (e.key === 'Escape') { this._nameInput.value = lastConfirmed; this._nameInput.blur(); }
     });
     this._nameInput.addEventListener('blur', commit);
@@ -459,11 +459,11 @@ class EmbedBlock extends MarkdownRenderChild {
     if (!(parentFile instanceof TFile)) return;
 
     try {
-      const raw     = await app.vault.read(parentFile);
+      const raw = await app.vault.read(parentFile);
       const escaped = escapeRegExp(oldRawSource);
 
       // Match the fenced block regardless of \r\n vs \n and optional trailing spaces
-      const re      = new RegExp(
+      const re = new RegExp(
         `(\`\`\`${CODEBLOCK_LANG}[ \\t]*[\\r\\n]+)[ \\t]*${escaped}[ \\t]*([\\r\\n]+[ \\t]*\`\`\`)`,
         'g',
       );
@@ -491,11 +491,11 @@ class EmbedBlock extends MarkdownRenderChild {
     msg.createEl('strong', { text: this.rawPath });
     msg.createEl('span', { text: ' doesn\'t exist yet.' });
 
-    const row      = w.createEl('div', { cls: 'iee-create-row' });
+    const row = w.createEl('div', { cls: 'iee-create-row' });
     const baseName = this.rawPath.replace(/\.md$/i, '');
 
     const nameInput = row.createEl('input', {
-      cls:  'iee-input',
+      cls: 'iee-input',
       type: 'text',
       attr: { value: baseName, placeholder: 'Note name' },
     });
@@ -507,7 +507,7 @@ class EmbedBlock extends MarkdownRenderChild {
     }
 
     const doCreate = async () => {
-      const finalPath  = buildPath(settings.newFilesFolder, nameInput.value.trim() || baseName);
+      const finalPath = buildPath(settings.newFilesFolder, nameInput.value.trim() || baseName);
       const folderPath = finalPath.includes('/')
         ? finalPath.substring(0, finalPath.lastIndexOf('/'))
         : '';
@@ -515,7 +515,8 @@ class EmbedBlock extends MarkdownRenderChild {
         if (folderPath && !app.vault.getAbstractFileByPath(folderPath)) {
           await app.vault.createFolder(folderPath);
         }
-        this.file    = await app.vault.create(finalPath, '');
+        this.file = await app.vault.create(finalPath, '');
+        this.rawSource = finalPath;
         this.rawPath = finalPath;
         this.content = '';
 
@@ -550,7 +551,7 @@ class EmbedBlock extends MarkdownRenderChild {
     addItem(this.editing ? '👁  Switch to preview' : '✎  Switch to edit', () => this._toggleMode());
     menu.createEl('div', { cls: 'iee-menu-sep' });
     addItem('⬀  Open source file', () => this._openSource());
-    addItem('↺  Reload from disk',  async () => {
+    addItem('↺  Reload from disk', async () => {
       try {
         this.content = await this.plugin.app.vault.read(this.file);
         if (this._textarea) this._textarea.value = this.content;
@@ -562,8 +563,8 @@ class EmbedBlock extends MarkdownRenderChild {
 
     document.body.appendChild(menu);
     // Clamp so the menu never escapes the viewport
-    menu.style.left = `${clamp(x, 4, window.innerWidth  - menu.offsetWidth  - 4)}px`;
-    menu.style.top  = `${clamp(y, 4, window.innerHeight - menu.offsetHeight - 4)}px`;
+    menu.style.left = `${clamp(x, 4, window.innerWidth - menu.offsetWidth - 4)}px`;
+    menu.style.top = `${clamp(y, 4, window.innerHeight - menu.offsetHeight - 4)}px`;
 
     const dismiss = e => {
       if (!menu.contains(e.target)) { menu.remove(); document.removeEventListener('mousedown', dismiss); }
@@ -575,7 +576,7 @@ class EmbedBlock extends MarkdownRenderChild {
 
   _renderError(message, kind = '') {
     const el = this.wrapper.createEl('div', {
-      cls:  `iee-error${kind ? ` iee-error--${kind}` : ''}`,
+      cls: `iee-error${kind ? ` iee-error--${kind}` : ''}`,
       text: `⚠  ${message}`,
       attr: { role: 'alert' },
     });
@@ -613,11 +614,11 @@ class InlineEmbedPlugin extends Plugin {
         registry.delete(oldPath);
         for (const block of blocks) {
           block.rawSource = file.path;
-          block.rawPath   = file.path;
-          block.file    = /** @type {TFile} */ (file);
+          block.rawPath = file.path;
+          block.file = /** @type {TFile} */ (file);
           registryAdd(file.path, block);
-          if (block._nameInput)             block._nameInput.value            = file.path;
-          if (block.wrapper?.dataset)       block.wrapper.dataset[DATA_PATH_ATTR] = file.path;
+          if (block._nameInput) block._nameInput.value = file.path;
+          if (block.wrapper?.dataset) block.wrapper.dataset[DATA_PATH_ATTR] = file.path;
         }
       }),
     );
@@ -724,7 +725,7 @@ class InlineEmbedSettingTab extends PluginSettingTab {
     const warnEl = c.createEl('div', { cls: 'iee-depth-warn' });
     const refreshWarn = v => {
       warnEl.style.display = v >= 3 ? '' : 'none';
-      warnEl.textContent   = v >= 4
+      warnEl.textContent = v >= 4
         ? `⚠  Depth ${v} is extremely risky — memory and CPU grow exponentially. Testing only.`
         : '⚠  Depth 3+ can significantly increase memory usage. Use with caution.';
     };

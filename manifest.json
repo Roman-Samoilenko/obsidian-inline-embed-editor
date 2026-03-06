@@ -1,7 +1,7 @@
 {
   "id": "inline-embed-editor",
   "name": "Inline Embed Editor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "1.4.0",
   "description": "Edit any Markdown note from inside another note using editembed code blocks. Changes auto-save, sync across open instances, and support full theme compatibility.",
   "author": "Roman Samoilenko",
