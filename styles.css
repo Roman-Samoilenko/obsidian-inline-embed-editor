@@ -1,0 +1,338 @@
+/* =============================================================================
+   Inline Embed Editor — styles.css
+   Uses Obsidian CSS variables throughout for full theme compatibility.
+   ============================================================================= */
+
+/* ── Wrapper ─────────────────────────────────────────────────────────────── */
+.iee-wrapper {
+  position: relative;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  background: var(--background-secondary);
+  margin: 0.75em 0;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.iee-wrapper.iee-no-border {
+  border-color: transparent;
+  box-shadow: none !important;
+}
+
+.iee-wrapper:hover {
+  border-color: var(--interactive-accent);
+}
+
+.iee-wrapper:focus-within {
+  border-color: var(--interactive-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--interactive-accent) 15%, transparent);
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.iee-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  background: color-mix(in srgb, var(--background-modifier-hover) 55%, transparent);
+  border-bottom: 1px solid var(--background-modifier-border);
+  font-size: 0.77em;
+  min-height: 26px;
+  user-select: none;
+}
+
+.iee-icon {
+  flex-shrink: 0;
+  opacity: 0.45;
+  font-style: normal;
+}
+
+/* Editable file path ─ looks like plain text until interacted with */
+.iee-name-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px dashed transparent;
+  outline: none;
+  font-family: var(--font-monospace);
+  font-size: 1em;
+  color: var(--text-muted);
+  padding: 0 2px;
+  border-radius: 0;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.iee-name-input:hover {
+  border-bottom-color: var(--background-modifier-border-hover);
+  color: var(--text-normal);
+}
+
+.iee-name-input:focus {
+  border-bottom-color: var(--interactive-accent);
+  color: var(--text-normal);
+  background: color-mix(in srgb, var(--interactive-accent) 5%, transparent);
+  border-radius: 3px 3px 0 0;
+}
+
+/* Header action buttons */
+.iee-toggle-btn,
+.iee-open-btn {
+  flex-shrink: 0;
+  cursor: pointer;
+  opacity: 0.4;
+  padding: 1px 5px;
+  border-radius: 3px;
+  line-height: 1.4;
+  transition: opacity 0.15s, background 0.15s;
+}
+
+.iee-toggle-btn:hover,
+.iee-open-btn:hover {
+  opacity: 1;
+  background: var(--background-modifier-hover);
+}
+
+.iee-toggle-btn:focus-visible,
+.iee-open-btn:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 1px;
+  opacity: 1;
+}
+
+/* Toggle button glows when in edit mode */
+.iee-editing .iee-toggle-btn {
+  opacity: 1;
+  color: var(--interactive-accent);
+}
+
+/* ── Save indicator ───────────────────────────────────────────────────────── */
+.iee-indicator {
+  flex-shrink: 0;
+  font-size: 0.78em;
+  padding: 1px 5px;
+  border-radius: 3px;
+  min-width: 52px;
+  text-align: right;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+
+.iee-indicator--saving  { color: var(--text-muted); }
+.iee-indicator--creating { color: var(--color-purple, #9c27b0); }
+
+.iee-indicator--saved {
+  color: var(--color-green, #4caf50);
+}
+
+.iee-indicator--error {
+  color: var(--color-red, #e53935);
+  background: color-mix(in srgb, var(--color-red, #e53935) 10%, transparent);
+}
+
+/* ── Body (shared container for preview + textarea) ───────────────────────── */
+.iee-body {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ── Preview (rendered Markdown) ─────────────────────────────────────────── */
+.iee-preview {
+  padding: 10px 14px;
+  cursor: text;
+  min-height: 40px;
+}
+
+/* Tighten leading/trailing margins for embedded content */
+.iee-preview > :first-child { margin-top: 0 !important; }
+.iee-preview > :last-child  { margin-bottom: 0 !important; }
+
+/* Subtle "click to edit" hint on hover */
+.iee-wrapper:not(.iee-editing) .iee-preview:hover::after {
+  content: 'click to edit';
+  display: block;
+  text-align: right;
+  font-size: 0.7em;
+  color: var(--text-faint);
+  margin-top: 6px;
+  pointer-events: none;
+}
+
+/* ── Textarea (raw Markdown editing) ─────────────────────────────────────── */
+.iee-textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  min-height: 60px;
+  background: color-mix(in srgb, var(--background-primary) 45%, transparent);
+  border: none;
+  border-top: 1px dashed var(--background-modifier-border);
+  outline: none;
+  resize: none;
+  overflow-y: hidden; /* height auto-grows; body scrolls */
+  font-family: var(--font-monospace);
+  font-size: 0.9em;
+  line-height: 1.65;
+  color: var(--text-normal);
+  caret-color: var(--interactive-accent);
+}
+
+/* ── Create-file prompt ───────────────────────────────────────────────────── */
+.iee-create-prompt {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.iee-create-msg {
+  font-size: 0.9em;
+  color: var(--text-normal);
+  line-height: 1.5;
+}
+
+.iee-create-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.iee-input {
+  flex: 1;
+  min-width: 160px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-size: 0.88em;
+  color: var(--text-normal);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.iee-input:focus { border-color: var(--interactive-accent); }
+
+.iee-btn {
+  padding: 5px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  color: var(--text-normal);
+  cursor: pointer;
+  font-size: 0.85em;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.iee-btn:hover { background: var(--background-modifier-hover); }
+
+.iee-btn--primary {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border-color: transparent;
+}
+.iee-btn--primary:hover { filter: brightness(1.08); }
+
+.iee-hint {
+  font-size: 0.78em;
+  color: var(--text-muted);
+}
+
+/* ── Error states ─────────────────────────────────────────────────────────── */
+.iee-error {
+  padding: 8px 12px;
+  border-left: 3px solid var(--color-red, #e53935);
+  background: color-mix(in srgb, var(--color-red, #e53935) 8%, transparent);
+  border-radius: 0 4px 4px 0;
+  color: var(--color-red, #e53935);
+  font-size: 0.88em;
+  margin: 0.5em 0;
+}
+
+.iee-error--circular,
+.iee-error--depth {
+  border-left-color: var(--color-orange, #ff9800);
+  background: color-mix(in srgb, var(--color-orange, #ff9800) 8%, transparent);
+  color: var(--color-orange, #ff9800);
+}
+
+/* ── Context menu ─────────────────────────────────────────────────────────── */
+.iee-context-menu {
+  position: fixed;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  padding: 4px 0;
+  min-width: 190px;
+  z-index: var(--layer-menu, 9999);
+}
+
+.iee-menu-item {
+  padding: 7px 14px;
+  cursor: pointer;
+  font-size: 0.88em;
+  color: var(--text-normal);
+  white-space: nowrap;
+  transition: background 0.1s;
+}
+.iee-menu-item:hover { background: var(--background-modifier-hover); }
+
+.iee-menu-sep {
+  height: 1px;
+  background: var(--background-modifier-border);
+  margin: 4px 0;
+}
+
+/* ── Settings page ────────────────────────────────────────────────────────── */
+.iee-settings-help {
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  font-size: 0.88em;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  line-height: 1.75;
+}
+
+.iee-settings-help pre {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  background: var(--background-primary);
+  border-radius: 4px;
+}
+
+.iee-settings-help code {
+  font-family: var(--font-monospace);
+  font-size: 0.92em;
+}
+
+.iee-depth-desc {
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  font-size: 0.86em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  line-height: 1.65;
+}
+
+.iee-depth-desc code {
+  background: var(--background-primary);
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: var(--font-monospace);
+}
+
+.iee-depth-warn {
+  padding: 8px 12px;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--color-orange, #ff9800) 35%, transparent);
+  background: color-mix(in srgb, var(--color-orange, #ff9800) 10%, transparent);
+  color: var(--color-orange, #ff9800);
+  font-size: 0.85em;
+  margin-bottom: 10px;
+  line-height: 1.55;
+}
